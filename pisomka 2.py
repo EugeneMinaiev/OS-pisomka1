@@ -1,3 +1,28 @@
+def eval_expr(s):
+    words = s.split()
+    stack = []
+    for word in words:
+        if word == "+":
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif word == "-":
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif word == "*":
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif word == "/":
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a // b)
+        else:
+            stack.append(int(word))
+    return stack[-1]
+
+
 def to_infix(expr):
     words = expr.split()
     stack = []
@@ -25,4 +50,3 @@ def to_postfix(expr):
         else:
             result.append(word)
     return " ".join(result)
-
